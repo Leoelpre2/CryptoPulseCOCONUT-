@@ -1,6 +1,7 @@
 
 package services;
 import DAO.*;
+import java.util.ArrayList;
 import market.MarketManager;
 import orders.*;
 import models.*;
@@ -53,26 +54,32 @@ public class TransactionService {
          User user = userDAO.findById(order.getUserId());
          Crypto crypto = cryptoDAO.findById(order.getCryptoId());
          WalletItem wallet = walletDAO.findWalletItem(user.getId(), crypto.getId());
-         
+         if(wallet.getCantidad() < order.getAmount()){
+             return false;
+         }
          if(wallet == null){
              System.out.println("¡Usted no tiene esta criptomoneda!");
              return false;
-         }else{
-             double total = order.getAmount() * crypto.getPrecio_actual();
-             walletDAO.updateAmount(user.getId(), crypto.getId(), wallet.getCantidad() - order.getAmount());
-             userDAO.updateBalance(user.getId(), user.getSaldo_fiat() + total);
-             Transaction tx = new Transaction();
-             tx.setUsuario_id(user.getId());
-             tx.setCrypto_id(crypto.getId());
-             tx.setTipo("VENTA");
-             tx.setCantidad(order.getAmount());
-             tx.setPrecio_unitario(crypto.getPrecio_actual());
-             tx.setTotal(total);
-             transactionDAO.save(tx);
+         }
+         if(wallet.getCantidad() < order.getAmount()){
+             System.out.println("¡Usted no tiene suficientes criptomonedas!");
          }
          
+         double total = order.getAmount() * crypto.getPrecio_actual();
+         walletDAO.updateAmount(user.getId(), crypto.getId(), wallet.getCantidad() - order.getAmount());
+         userDAO.updateBalance(user.getId(), user.getSaldo_fiat() + total);
+         Transaction tx = new Transaction();
+         tx.setUsuario_id(user.getId());
+         tx.setCrypto_id(crypto.getId());
+         tx.setTipo("VENTA");
+         tx.setCantidad(order.getAmount());
+         tx.setPrecio_unitario(crypto.getPrecio_actual());
+         tx.setTotal(total);
+             transactionDAO.save(tx);
+         
+         
          double remaining = wallet.getCantidad() - order.getAmount();
-         if(remaining < 0){
+         if(remaining <= 0){
              walletDAO.deleteCrypto(user.getId(), crypto.getId());
          }
          return true; 
@@ -90,6 +97,9 @@ public class TransactionService {
         return false;
     }
     
+    public ArrayList<VolumeData> getVolumeRanking() {
+        return transactionDAO.getTradingVolume();
+    }
     
     
 }

@@ -9,5 +9,6 @@ public enum MessageType {
     WALLET,
     HISTORY,
     SUCCESS,
-    ERROR
+    ERROR,
+    VOLUME
 }

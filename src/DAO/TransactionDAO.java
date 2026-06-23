@@ -3,6 +3,7 @@ package DAO;
 
 import database.*;
 import models.Transaction;
+import models.VolumeData;
 
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
@@ -113,15 +114,23 @@ public class TransactionDAO extends DatabaseConnection{
         }  
     }
     
-    public void getTradingVolume(){
+    public ArrayList<VolumeData> getTradingVolume(){
         try{    
            PreparedStatement ps;  
-           ps = getDbpointer().prepareStatement("SELECT u.nombre,SUM(t.total) volumen FROM transacciones t"
-                   + " INNER JOIN usuarios u ON t.usuario_id = u.id GROUP BY u.nombre");
-           ps.executeQuery();
-           ps.close();       
+           ResultSet rs;
+           ps = getDbpointer().prepareStatement("SELECT u.nombre,SUM(t.total) AS volumen FROM transacciones t"
+                   + " INNER JOIN usuarios u ON t.usuario_id = u.id GROUP BY u.nombre ORDER BY volumen DESC");
+           rs = ps.executeQuery();
+           ArrayList<VolumeData> volumenes = new ArrayList<>();
+           while(rs.next()){
+               volumenes.add(new VolumeData(rs.getString(1), rs.getDouble(2)));
+           }
+           ps.close();     
+           rs.close();
+           return volumenes;
         }catch(SQLException e){
             System.out.println("Error al encontrar TRANSACCIONES "+ e.getMessage());
+            return null;
         }  
     }
 }

@@ -11,14 +11,8 @@ public abstract class Order {
         this.cryptoId = cryptoId;
         this.amount = amount;
     }
-
-    public Order() {
-        
+    public Order() {        
     }
-    
-    
-    
-    
     public int getUserId() {
         return userId;
     }
