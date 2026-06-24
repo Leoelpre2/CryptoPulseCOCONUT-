@@ -52,8 +52,8 @@ public class TransactionDAO extends DatabaseConnection{
                transaction.setTipo(rs.getString("tipo"));
                transaction.setCantidad(rs.getDouble("cantidad"));
                transaction.setPrecio_unitario(rs.getDouble("precio_unitario"));
-               transaction.setFecha(rs.getString("fecha"));
-               transaction.setTotal(rs.getDouble("total"));
+               transaction.setFecha(rs.getString("total"));
+               transaction.setTotal(rs.getDouble("fecha"));
            }
            
            rs.close();
@@ -74,8 +74,8 @@ public class TransactionDAO extends DatabaseConnection{
            rs = ps.executeQuery();
            ArrayList<Transaction>transaction = new ArrayList<>();
            while(rs.next()){
-               transaction.add(new Transaction(rs.getInt(1),rs.getInt(2),rs.getInt(3), rs.getString(4)
-               ,rs.getDouble(5),rs.getDouble(6),rs.getString(7),rs.getDouble(8)));
+               transaction.add(new Transaction(rs.getInt("id"),rs.getInt("usuario_id"),rs.getInt("crypto_id"), rs.getString("tipo")
+               ,rs.getDouble("cantidad"),rs.getDouble("precio_unitario"),rs.getString("fecha"),rs.getDouble("total")));
            }
            
            rs.close();
@@ -98,8 +98,8 @@ public class TransactionDAO extends DatabaseConnection{
            rs = ps.executeQuery();
            ArrayList<Transaction>transaction = new ArrayList<>();
            while(rs.next()){
-               transaction.add(new Transaction(rs.getInt(1),rs.getInt(2),rs.getInt(3), rs.getString(4)
-               ,rs.getDouble(5),rs.getDouble(6),rs.getString(7),rs.getDouble(8)));
+               transaction.add(new Transaction(rs.getInt("id"),rs.getInt("usuario_id"),rs.getInt("crypto_id"), rs.getString("tipo")
+               ,rs.getDouble("cantidad"),rs.getDouble("precio_unitario"),rs.getString("fecha"),rs.getDouble("total")));
            }
            
            rs.close();

@@ -98,18 +98,12 @@ public class ClientHandler implements Runnable {
         }
     }
     
-    private void sendMarket(){
-            System.out.println("Entró a sendMarket()");
-        String marketJson = gson.toJson(market.getAllCrypto());
-            System.out.println("Market JSON:");
-            System.out.println(marketJson);
+    private void sendMarket(){      
+        String marketJson = gson.toJson(market.getAllCrypto());          
         Message response = new Message(MessageType.MARKET, marketJson);
         String jsonResponse = gson.toJson(response);
-        out.println(gson.toJson(response));
-            System.out.println("Enviando:");
-            System.out.println(jsonResponse);
-                out.println(jsonResponse);
-                out.flush();
+        out.println(jsonResponse);
+        out.flush();
     }
     
     

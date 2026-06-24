@@ -7,8 +7,9 @@
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/shared/MessageType.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/shared/Message.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/network/ServerListener.java</file>
-            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/network/ConnectedClientsManager.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/network/ClientHandler.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/DAO/TransactionDAO.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/models/Transaction.java</file>
         </group>
     </open-files>
 </project-private>
