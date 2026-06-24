@@ -1,6 +1,5 @@
 
 package DAO;
-import models.Wallet;
 import models.WalletItem;
 
 import database.*;
