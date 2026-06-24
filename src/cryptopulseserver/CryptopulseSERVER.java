@@ -12,11 +12,12 @@ public class CryptopulseSERVER {
 
     public static void main(String[] args) {
         MarketManager market = new MarketManager();
+        MarketBroadcaster broadcaster = new MarketBroadcaster();
         market.loadMarket();
-        Thread marketThread = new Thread(new MarketGenerator(market));
+        Thread marketThread = new Thread(new MarketGenerator(market, broadcaster));
         marketThread.start();
         
-        ServerListener server = new ServerListener(market);
+        ServerListener server = new ServerListener(market, broadcaster);
         server.start();
     }
 }

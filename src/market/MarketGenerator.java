@@ -7,11 +7,13 @@ import models.Crypto;
 
 public class MarketGenerator implements Runnable{
     private final MarketManager market;
+    private final MarketBroadcaster broadcaster;
     private final CryptoDAO cdao;
     private final Random randal;
 
-    public MarketGenerator(MarketManager market) {
+    public MarketGenerator(MarketManager market, MarketBroadcaster broadcaster) {
         this.market = market;
+        this.broadcaster = broadcaster;
         this.cdao = new CryptoDAO();
         this.randal = new Random();
     }
@@ -46,6 +48,8 @@ public class MarketGenerator implements Runnable{
             
             System.out.println(crypto.getSimbolo() + "->"+ newPrice);
         }
+        
+        broadcaster.broadcastMarket(market.getAllCrypto());
     }
     public void testUpdatePrice(){
         updatePrice();

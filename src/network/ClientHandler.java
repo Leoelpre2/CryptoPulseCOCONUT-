@@ -21,15 +21,17 @@ public class ClientHandler implements Runnable {
     private PrintWriter out;
     private Gson gson;
     private MarketManager market;
+    private MarketBroadcaster broadcaster;
     private UserDAO userdao;
     private WalletDAO walletdao;
     private TransactionDAO transactiondao;
     private TransactionService transactionService;
     
-    public ClientHandler(Socket socket, MarketManager market){
+    public ClientHandler(Socket socket, MarketManager market, MarketBroadcaster broadcaster){
         
         this.socket = socket;
         this.market = market;
+        this.broadcaster = broadcaster;
         userdao = new UserDAO();
         walletdao = new WalletDAO();
         transactiondao = new TransactionDAO();
@@ -39,6 +41,7 @@ public class ClientHandler implements Runnable {
         try{
             in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             out = new PrintWriter(socket.getOutputStream(), true);
+            broadcaster.addClient(out);
         }catch(IOException e){
             System.out.println("Error: ");
             e.printStackTrace();
@@ -61,6 +64,13 @@ public class ClientHandler implements Runnable {
         }catch(IOException e){
             System.out.println("Cliente desconectado");
             e.printStackTrace();
+        }finally{
+            broadcaster.removeClient(out);
+            try {
+                socket.close();
+            } catch (IOException e) {
+                System.out.println("Error al cerrar socket");
+            }
         }
     }
     
@@ -102,8 +112,10 @@ public class ClientHandler implements Runnable {
         String marketJson = gson.toJson(market.getAllCrypto());          
         Message response = new Message(MessageType.MARKET, marketJson);
         String jsonResponse = gson.toJson(response);
-        out.println(jsonResponse);
-        out.flush();
+        synchronized (out) {
+            out.println(jsonResponse);
+            out.flush();
+        }
     }
     
     
@@ -179,12 +191,17 @@ public class ClientHandler implements Runnable {
     
     private void sendError(String error){
         Message response = new Message(MessageType.ERROR,error);
-        out.println(gson.toJson(response));
+        synchronized (out) {
+            out.println(gson.toJson(response));
+            out.flush();
+        }
     }
     
     private void sendMessage( MessageType type, String payload){
         Message response = new Message( type, payload);
-        out.println( gson.toJson(response));
-        out.flush();
+        synchronized (out) {
+            out.println( gson.toJson(response));
+            out.flush();
+        }
     }
 }

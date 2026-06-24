@@ -5,6 +5,7 @@ public enum MessageType {
     LOGIN,
     MARKET,
     BUY,
+    MARKET_UPDATE,
     SELL,
     WALLET,
     HISTORY,
