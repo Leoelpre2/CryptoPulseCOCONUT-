@@ -41,7 +41,7 @@ public class MarketManager {
         }
     }
     
-    public void printMarket(){ //Metodo de prueba para imprimir lol 
+    /*public void printMarket(){ //Metodo de prueba para imprimir lol 
         market.values().forEach(System.out::println);
-    }
+    }*/
 }

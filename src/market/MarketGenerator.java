@@ -21,8 +21,7 @@ public class MarketGenerator implements Runnable{
     @Override
     public void run(){
         while(true){
-            try{
-                
+            try{               
                 updatePrice();
                 Thread.sleep(2000);
             }catch(InterruptedException e){

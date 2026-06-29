@@ -4,8 +4,9 @@ package shared;
 public enum MessageType {
     LOGIN,
     MARKET,
-    BUY,
     MARKET_UPDATE,
+    USER_UPDATE,
+    BUY,
     SELL,
     WALLET,
     HISTORY,

@@ -4,12 +4,13 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/cryptopulseserver/CryptopulseSERVER.java</file>
-            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/shared/MessageType.java</file>
-            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/shared/Message.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/network/ServerListener.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/network/ClientHandler.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/market/MarketManager.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/market/MarketGenerator.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/market/MarketBroadcaster.java</file>
+            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/services/TransactionService.java</file>
             <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/DAO/TransactionDAO.java</file>
-            <file>file:/C:/Users/leosa/Desktop/LEO%20CETI%20TRABAJOS/CryptopulseSERVER/src/models/Transaction.java</file>
         </group>
     </open-files>
 </project-private>

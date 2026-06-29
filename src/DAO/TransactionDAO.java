@@ -10,9 +10,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 import java.util.ArrayList;
+
+import java.sql.Connection;
 public class TransactionDAO extends DatabaseConnection{
     public TransactionDAO(){
         super();
+    }
+
+    public TransactionDAO(Connection connection){
+        super(connection);
     }
     
     public boolean save(Transaction tx){

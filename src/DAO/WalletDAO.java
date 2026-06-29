@@ -8,9 +8,15 @@ import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+
+import java.sql.Connection;
 public class WalletDAO extends DatabaseConnection{
     public WalletDAO(){
         super();
+    }
+
+    public WalletDAO(Connection connection){
+        super(connection);
     }
     
     
@@ -62,7 +68,7 @@ public class WalletDAO extends DatabaseConnection{
         
     }
     
-    public void addCrypto(int usuario_id, int crypto_id, double cantidad){
+    public boolean addCrypto(int usuario_id, int crypto_id, double cantidad){
          try{    
            PreparedStatement ps;     
            ps = getDbpointer().prepareStatement("INSERT INTO cartera(usuario_id, crypto_id,cantidad) VALUES(?,?,?)");
@@ -72,13 +78,14 @@ public class WalletDAO extends DatabaseConnection{
            ps.executeUpdate(); 
 
            ps.close();          
+           return true;
         }catch(SQLException e){
             System.out.println("Error al insertar criptomoneda: "+ e.getMessage());
-            
+            return false;
         }       
     }
     
-    public void updateAmount(int usuario_id, int crypto_id, double cantidad){
+    public boolean updateAmount(int usuario_id, int crypto_id, double cantidad){
         try{    
            PreparedStatement ps;     
            ps = getDbpointer().prepareStatement("UPDATE cartera SET cantidad = ? WHERE usuario_id = ? AND crypto_id = ?");
@@ -88,13 +95,14 @@ public class WalletDAO extends DatabaseConnection{
            
            ps.executeUpdate(); 
            ps.close();          
+           return true;
         }catch(SQLException e){
             System.out.println("Error al actualizar criptomoneda dentro de la cartera: "+ e.getMessage());
-            
+            return false;
         }
     }
     
-    public void deleteCrypto(int usuario_id, int crypto_id){
+    public boolean deleteCrypto(int usuario_id, int crypto_id){
         try{    
            PreparedStatement ps;     
            ps = getDbpointer().prepareStatement("DELETE FROM cartera WHERE usuario_id = ? AND crypto_id = ?");
@@ -102,9 +110,10 @@ public class WalletDAO extends DatabaseConnection{
            ps.setInt(2, crypto_id);
            ps.executeUpdate(); 
            ps.close();          
+           return true;
         }catch(SQLException e){
             System.out.println("Error al eliminar criptomoneda dentro de la cartera: "+ e.getMessage());
-            
+            return false;
         }
     }
     

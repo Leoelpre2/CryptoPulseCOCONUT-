@@ -16,7 +16,7 @@ public class CryptopulseSERVER {
         market.loadMarket();
         Thread marketThread = new Thread(new MarketGenerator(market, broadcaster));
         marketThread.start();
-        
+        UserDAO udao = new UserDAO();
         ServerListener server = new ServerListener(market, broadcaster);
         server.start();
     }

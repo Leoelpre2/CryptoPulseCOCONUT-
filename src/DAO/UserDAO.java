@@ -7,9 +7,15 @@ import models.*;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
+import java.sql.Connection;
 public class UserDAO extends DatabaseConnection{
     public UserDAO(){
         super();
+    }
+
+    public UserDAO(Connection connection){
+        super(connection);
     }
     
     

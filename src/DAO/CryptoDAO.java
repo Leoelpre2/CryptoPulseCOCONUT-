@@ -7,10 +7,16 @@ import models.Crypto;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
+import java.sql.Connection;
 public class CryptoDAO extends DatabaseConnection{
     
     public CryptoDAO(){
         super();
+    }
+
+    public CryptoDAO(Connection connection){
+        super(connection);
     }
     
     public ArrayList<Crypto> getAll(){

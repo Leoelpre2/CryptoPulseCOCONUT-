@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.net.Socket;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
 import market.*;
 import shared.*;
 import DAO.*;
@@ -14,7 +15,6 @@ import java.util.ArrayList;
 import models.*;
 import services.*;
 import orders.*;
-import shared.*;
 public class ClientHandler implements Runnable {
     private Socket socket;
     private BufferedReader in;
@@ -35,7 +35,7 @@ public class ClientHandler implements Runnable {
         userdao = new UserDAO();
         walletdao = new WalletDAO();
         transactiondao = new TransactionDAO();
-        transactionService = new TransactionService(market);
+        transactionService = new TransactionService();
         gson = new Gson();
                 
         try{
@@ -55,12 +55,18 @@ public class ClientHandler implements Runnable {
             System.out.println("Cliente conectado: "+ socket.getInetAddress());
             String json;
             while((json = in.readLine()) != null){
-            System.out.println("""
-                               JSON recibido: 
-                               """+json);
-            Message msg = gson.fromJson(json,Message.class);
-            processMessage(msg);
-        }
+                System.out.println("JSON recibido:\n" + json);
+                try {
+                    Message msg = gson.fromJson(json, Message.class);
+                    if (msg == null || msg.getType() == null) {
+                        sendError("Mensaje inválido");
+                        continue;
+                    }
+                    processMessage(msg);
+                } catch (JsonSyntaxException e) {
+                    sendError("JSON inválido: " + e.getMessage());
+                }
+            }
         }catch(IOException e){
             System.out.println("Cliente desconectado");
             e.printStackTrace();
@@ -120,13 +126,22 @@ public class ClientHandler implements Runnable {
     
     
     private void handLogin(Message msg){
-        String nombre = msg.getPayload();
+        String nombre = msg.getPayload().trim();
         User user = userdao.findByName(nombre);
+        
+        if(user == null){
+            User nuevo = new User();
+            nuevo.setNombre(nombre);
+            userdao.createUser(nuevo);
+            user = userdao.findByName(nombre);
+            System.out.println("Usuario creado.");
+        }
+        
         if(user != null){
-            System.out.println("Usuario encontrado.");
+            System.out.println("Usuario listo.");
             sendMessage(MessageType.SUCCESS,gson.toJson(user));
         }else{
-             sendMessage(MessageType.ERROR,"No se encontro el usuario");           
+             sendMessage(MessageType.ERROR,"No se pudo iniciar o crear el usuario");           
         }
     }
     
@@ -138,6 +153,7 @@ public class ClientHandler implements Runnable {
 
             if(success){
                 sendMessage( MessageType.SUCCESS,"Compra realizada" );
+                sendUserUpdate(request.getUserId());
 
             }else{
                 sendMessage(MessageType.ERROR,"No fue posible completar la compra");
@@ -157,6 +173,7 @@ public class ClientHandler implements Runnable {
 
             if(success){
                 sendMessage(MessageType.SUCCESS,"Venta realizada");
+                sendUserUpdate(request.getUserId());
                 
             }else{
                 sendMessage(MessageType.ERROR,"No fue posible completar la venta");
@@ -203,5 +220,9 @@ public class ClientHandler implements Runnable {
             out.println( gson.toJson(response));
             out.flush();
         }
+    }
+    
+    private void sendUserUpdate(int userId) {
+        sendMessage(MessageType.USER_UPDATE, String.valueOf(userId));
     }
 }
